@@ -1,0 +1,217 @@
+/* =========================================================
+   PORTFÓLIO - ESTILOS
+   Paleta: cinza + vermelho discreto.
+   Para mudar o visual do site inteiro, altere as VARIÁVEIS
+   logo abaixo (bloco :root).
+   ========================================================= */
+
+/* ---------- 1) VARIÁVEIS DE COR E MEDIDAS ---------- */
+:root {
+  --fundo-pagina:   #121212;  /* fundo atrás da janela */
+  --fundo-janela:   #1b1b1d;  /* fundo da janela principal */
+  --fundo-cartao:   #242426;  /* cartões e campos */
+  --borda:          #333336;  /* linhas e bordas */
+  --texto:          #d4d4d8;  /* texto principal (cinza claro) */
+  --texto-suave:    #8e8e96;  /* texto secundário (cinza médio) */
+  --vermelho:       #a63a3a;  /* vermelho discreto (acento) */
+  --vermelho-hover: #c24a4a;  /* vermelho ao passar o mouse */
+  --raio:           10px;     /* arredondamento dos cantos */
+}
+
+/* ---------- 2) BASE ---------- */
+html { scroll-behavior: smooth; }  /* rolagem suave ao clicar no menu */
+
+body {
+  background: var(--fundo-pagina);
+  color: var(--texto);
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  padding: 24px 12px;
+}
+
+/* ---------- 3) JANELA (moldura estilo navegador) ---------- */
+.janela {
+  background: var(--fundo-janela);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+  overflow: hidden;
+  padding: 0;
+}
+
+/* Barra com os três pontinhos */
+.janela-topo {
+  display: flex;
+  gap: 8px;
+  padding: 14px 18px;
+  background: linear-gradient(#2a2a2d, #202022);
+  border-bottom: 1px solid var(--borda);
+}
+
+.ponto {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+/* Cores dos pontos (como na imagem enviada) */
+.ponto-vermelho { background: #e0443e; }
+.ponto-amarelo  { background: #d9a53a; }
+.ponto-verde    { background: #4bb04f; }
+
+/* ---------- 4) BARRA SUPERIOR (pesquisa + menu) ---------- */
+.barra-topo {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--borda);
+}
+
+/* Campo de pesquisa */
+.barra-pesquisa { min-width: 260px; }
+.barra-pesquisa .input-group-text,
+.barra-pesquisa .form-control {
+  background: var(--fundo-cartao);
+  border-color: var(--borda);
+  color: var(--texto);
+}
+.barra-pesquisa .input-group-text { color: var(--texto-suave); }
+.barra-pesquisa .form-control::placeholder { color: var(--texto-suave); }
+.barra-pesquisa .form-control:focus {
+  box-shadow: none;
+  border-color: var(--vermelho);   /* borda vermelha ao digitar */
+}
+
+/* Botões do menu */
+.barra-topo .nav-link {
+  color: var(--texto-suave);
+  border-radius: 6px;
+  padding: 6px 14px;
+  transition: color .2s, background .2s;
+}
+.barra-topo .nav-link:hover,
+.barra-topo .nav-link.active {
+  color: var(--texto);
+  background: var(--fundo-cartao);
+}
+
+/* ---------- 5) HERO (texto + foto) ---------- */
+.hero { padding: 60px 30px; }
+
+.saudacao { color: var(--texto-suave); font-size: 1rem; }
+
+.nome {
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.profissao {
+  font-size: clamp(1.5rem, 3.6vw, 2.6rem);
+  font-weight: 700;
+  color: #ececee;
+  line-height: 1.2;
+}
+.profissao .separador { color: var(--vermelho); font-weight: 400; }
+
+/* ---------- 6) ÍCONES DAS REDES (interativos) ---------- */
+.rede {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+  color: var(--texto-suave);
+  font-size: 1.15rem;
+  text-decoration: none;
+  transition: transform .2s, color .2s, border-color .2s, background .2s;
+}
+.rede:hover {
+  color: #fff;
+  background: var(--vermelho);
+  border-color: var(--vermelho);
+  transform: translateY(-3px);     /* "sobe" um pouco ao passar o mouse */
+}
+
+/* ---------- 7) BOTÃO DO CURRÍCULO ---------- */
+.btn-curriculo {
+  background: transparent;
+  color: var(--texto);
+  border: 1px solid var(--vermelho);
+  border-radius: var(--raio);
+  padding: 10px 24px;
+  transition: background .2s, color .2s;
+}
+.btn-curriculo:hover {
+  background: var(--vermelho);
+  color: #fff;
+}
+
+/* ---------- 8) ÁREA DA FOTO (único destaque da página) ----------
+   Círculo com brilho vermelho suave atrás da foto sem fundo. */
+.area-foto {
+  position: relative;
+  width: min(380px, 80vw);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border-radius: 50%;
+  /* Gradiente cinza com um toque de vermelho no fundo */
+  background: radial-gradient(circle at 50% 60%, #4a2a2c 0%, #2c2c30 55%, #1f1f22 100%);
+  box-shadow: 0 0 60px rgba(166, 58, 58, .25);  /* brilho vermelho suave */
+  display: flex;
+  align-items: flex-end;           /* foto "apoiada" na base do círculo */
+  justify-content: center;
+}
+.foto {
+  /* A foto passa um pouco do círculo para dar efeito de recorte */
+  height: 118%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  filter: grayscale(.2);           /* tire esta linha para foto colorida */
+}
+
+/* ---------- 9) SEÇÕES BÁSICAS (sobre, projetos, contato) ---------- */
+.secao {
+  padding: 40px 30px;
+  border-top: 1px solid var(--borda);
+}
+.titulo-secao {
+  font-size: 1.4rem;
+  margin-bottom: 18px;
+  padding-left: 12px;
+  border-left: 3px solid var(--vermelho);
+}
+.texto-secao { color: var(--texto-suave); max-width: 720px; }
+
+/* Cartões de projeto */
+.cartao {
+  background: var(--fundo-cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 20px;
+  height: 100%;
+  transition: border-color .2s, transform .2s;
+}
+.cartao:hover { border-color: var(--vermelho); transform: translateY(-3px); }
+.cartao h4 { font-size: 1.1rem; }
+.cartao p  { color: var(--texto-suave); margin: 0; }
+
+/* ---------- 10) RODAPÉ ---------- */
+.rodape {
+  padding: 20px;
+  color: var(--texto-suave);
+  border-top: 1px solid var(--borda);
+}
+
+/* ---------- 11) UTILITÁRIO DA PESQUISA ----------
+   O JavaScript adiciona esta classe nos itens que NÃO combinam
+   com o que foi digitado. */
+.oculto { display: none !important; }
+
+/* ---------- AJUSTES PARA CELULAR (telas até 576px) ---------- */
+@media (max-width: 576px) {
+  body   { padding: 8px; }              /* menos margem em volta da janela */
+  .hero  { padding: 30px 16px; }        /* hero mais compacto */
+  .secao { padding: 28px 16px; }        /* seções mais compactas */
+  .barra-pesquisa { min-width: 100%; margin-bottom: 12px; }  /* pesquisa ocupa a largura toda no menu aberto */
+}

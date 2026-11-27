@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfólio | Ícaro Rafael Nunes</title>
+
+  <!-- ============ BOOTSTRAP (CSS) ============
+       Carregado via CDN. Se preferir, baixe e use localmente. -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Ícones (Bootstrap Icons): usados nas redes sociais e na busca -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <!-- ============ SEU CSS ============
+       Cores, tamanhos e efeitos ficam em css/style.css -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- =====================================================
+       JANELA (moldura estilo navegador)
+       Contém os 3 pontinhos (vermelho, amarelo, verde)
+       ===================================================== -->
+  <div class="janela container-xl">
+
+    <!-- ---------- BARRA DE TÍTULO COM OS 3 PONTOS ----------
+         Para remover os pontos, apague esta div inteira. -->
+    <div class="janela-topo">
+      <span class="ponto ponto-vermelho"></span>
+      <span class="ponto ponto-amarelo"></span>
+      <span class="ponto ponto-verde"></span>
+    </div>
+
+    <!-- =====================================================
+         1) BARRA SUPERIOR: pesquisa + botões do menu
+         ===================================================== -->
+    <nav class="navbar navbar-expand-lg navbar-dark barra-topo">
+      <div class="container-fluid">
+
+        <!-- Botão que aparece no celular para abrir o menu -->
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+
+          <!-- ---------- BARRA DE PESQUISA ----------
+               O JavaScript (js/script.js) faz a pesquisa filtrar
+               o conteúdo da página. Troque o placeholder se quiser. -->
+          <form class="d-flex barra-pesquisa me-lg-4" role="search" id="formPesquisa">
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-search"></i></span>
+              <input class="form-control" type="search" id="campoPesquisa"
+                     placeholder="Pesquisar..." aria-label="Pesquisar">
+            </div>
+          </form>
+
+          <!-- ---------- BOTÕES DO MENU ----------
+               Os href="#..." levam até as seções lá embaixo.
+               Para adicionar um botão novo, copie um <li> inteiro. -->
+          <ul class="navbar-nav ms-lg-auto gap-lg-2">
+            <li class="nav-item"><a class="nav-link active" href="#inicio">Início</a></li>
+            <li class="nav-item"><a class="nav-link" href="#sobre">Sobre mim</a></li>
+            <li class="nav-item"><a class="nav-link" href="#projetos">Projetos</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contato">Meu contato</a></li>
+          </ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <main>
+
+      <!-- =====================================================
+           2) SEÇÃO PRINCIPAL (HERO): texto + foto
+           ===================================================== -->
+      <section id="inicio" class="hero container-fluid">
+        <div class="row align-items-center">
+
+          <!-- ---------- COLUNA DA ESQUERDA: textos ---------- -->
+          <div class="col-lg-6 order-2 order-lg-1 text-center text-lg-start">
+
+            <p class="saudacao mb-1">Olá, eu sou</p>
+            <h1 class="nome">Ícaro Rafael Nunes</h1>
+
+            <!-- Profissão desejada (troque o texto à vontade) -->
+            <h2 class="profissao">
+              Segurança da Informação <span class="separador">|</span> Cyber-Security
+            </h2>
+
+            <!-- ---------- ÍCONES DAS REDES SOCIAIS ----------
+                 Troque cada href="#" pelo link do seu perfil.
+                 target="_blank" abre em nova aba. -->
+            <div class="redes d-flex justify-content-center justify-content-lg-start gap-3 my-4">
+              <a href="https://www.linkedin.com/in/%C3%ADcaro-rafael-nunes-3506bb398/edit/intro/" target="_blank" rel="noopener" class="rede" aria-label="LinkedIn" title="LinkedIn">
+                <i class="bi bi-linkedin"></i>
+              </a>
+              <a href="https://github.com/icaronunezaroba-lang" target="_blank" rel="noopener" class="rede" aria-label="GitHub" title="GitHub">
+                <i class="bi bi-github"></i>
+              </a>
+              <a href="https://www.instagram.com/icarozinhoo0?avpt=MTBqbTJmNXV0Z2hkOA%3D%3D&utm_source=qr" target="_blank" rel="noopener" class="rede" aria-label="Instagram" title="Instagram">
+                <i class="bi bi-instagram"></i>
+              </a>
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=icaronunezaroba@gmail.com" class="rede" aria-label="E-mail" title="E-mail">
+                <i class="bi bi-envelope-fill"></i>
+              </a>
+              <!-- Quer outra rede? Copie um <a> e troque a classe do ícone
+                   (lista: https://icons.getbootstrap.com) -->
+            </div>
+
+            <!-- ---------- BOTÃO DE DOWNLOAD DO CURRÍCULO ----------
+                 Coloque seu PDF em "docs/curriculo.pdf"
+                 (ou mude o caminho abaixo). -->
+            <a href="curriculo.pdf" download class="btn btn-curriculo">
+              <i class="bi bi-download me-2"></i>Baixar currículo
+            </a>
+          </div>
+
+          <!-- ---------- COLUNA DA DIREITA: FOTO ----------
+               Esta é a ÚNICA área com destaque na página.
+               Use uma foto PNG sem fundo em "img/foto.png". -->
+          <div class="col-lg-6 order-1 order-lg-2 text-center mb-4 mb-lg-0">
+            <div class="area-foto">
+              <img src="foto.png" alt="Foto de Ícaro Rafael Nunes" class="foto">
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =====================================================
+           3) SOBRE MIM (básico, edite o texto)
+           ===================================================== -->
+      <section id="sobre" class="secao container-fluid">
+        <h3 class="titulo-secao">Sobre mim</h3>
+        <p class="texto-secao">
+          Estudante de Ciência da Computação com foco em segurança da informação.
+          Atualmente faço cursos online de ciber-security na DIO, estou focando em ter um Inglês avançado, trabalho com atendimento e suporte ao público na área de TI, e foco em ter um desenvolvimento saudável e devagar.
+        </p>
+      </section>
+
+      <!-- =====================================================
+           4) PROJETOS (básico)
+           Para adicionar um projeto, copie um bloco <div class="col-md-4">.
+           ===================================================== -->
+      <section id="projetos" class="secao container-fluid">
+        <h3 class="titulo-secao">Projetos</h3>
+        <div class="row g-3">
+
+          <div class="col-md-4">
+            <div class="cartao">
+              <h4>PROJETO DE BANCO DE DADOS DE GERENCIAMENTO DE LIVRARIA</h4>
+              <p>criação de um banco de dados, que gerencia um sistema de livraria, tendo algumas consultas.</p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="cartao">
+              <h4>PROJETO DE GERECIAMENTO ESCOLAR</h4>
+              <p>manipulação de arrays estáticos em C: iserção e exclusão.</p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="cartao">
+              <h4>PROJETO BANCO DE DADOS FORMULA1</h4>
+              <p>criação de um banco de dados que gerencia um pequeno sistema de formula1, ja com consultas.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =====================================================
+           5) CONTATO (básico)
+           ===================================================== -->
+      <section id="contato" class="secao container-fluid">
+        <h3 class="titulo-secao">+55 (61) 99567-3701</h3>
+        <p class="texto-secao">
+          <i class="bi bi-envelope me-2"></i>icaronunezaroba@gmail.com<br>
+          <i class="bi bi-geo-alt me-2"></i>Brasília, DF
+        </p>
+      </section>
+
+    </main>
+
+    <!-- =====================================================
+         RODAPÉ (básico)
+         O ano é preenchido automaticamente pelo JavaScript.
+         ===================================================== -->
+    <footer class="rodape text-center">
+      <small>&copy; <span id="anoAtual"></span> Ícaro Rafael Nunes.direitos reservados.</small>
+    </footer>
+
+  </div><!-- fim da .janela -->
+
+  <!-- ============ SCRIPTS ============ -->
+  <!-- Bootstrap (JS): necessário para o menu do celular funcionar -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Seu JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
